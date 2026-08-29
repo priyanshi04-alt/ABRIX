@@ -1,0 +1,19 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:abrix_test;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE;MODE=PostgreSQL
+    driverClassName: org.h2.Driver
+    username: sa
+    password: ""
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+
+abrix:
+  simulation:
+    default-ttl: 3
+    risk-threshold: 0.65
+    weights:
+      alpha-security: 0.60
+      beta-disruption: 0.30
+      gamma-cost: 0.10

@@ -1,0 +1,62 @@
+[
+  {
+    "event_id": "EVT-1001",
+    "timestamp": "2026-08-29T12:00:00Z",
+    "source_asset": "cloud-api-01",
+    "event_type": "malware_detection",
+    "severity": 9.2,
+    "confidence": 0.94,
+    "source": "EDR_AGENT",
+    "description": "Reverse-shell backdoor process /tmp/.xmr_miner discovered in container runtime attempting JDBC connection to aurora cluster.",
+    "raw_payload": {
+      "process_name": "/tmp/.xmr_miner",
+      "parent_process": "uvicorn",
+      "dst_ip": "10.0.3.10",
+      "dst_port": 5432
+    }
+  },
+  {
+    "event_id": "EVT-1002",
+    "timestamp": "2026-08-29T12:05:00Z",
+    "source_asset": "cloud-auth-01",
+    "event_type": "credential_compromise",
+    "severity": 8.5,
+    "confidence": 0.88,
+    "source": "IAM_AUDITOR",
+    "description": "Anomalous forged JWT signing key token issuance detected across hybrid bridge toward On-Premises SSO.",
+    "raw_payload": {
+      "subject": "admin_service_account",
+      "signing_key_id": "key_compromised_99a",
+      "target_bridge": "onprem-auth-01"
+    }
+  },
+  {
+    "event_id": "EVT-1003",
+    "timestamp": "2026-08-29T12:10:00Z",
+    "source_asset": "onprem-file-01",
+    "event_type": "lateral_movement",
+    "severity": 8.0,
+    "confidence": 0.85,
+    "source": "NIDS_ZEEK",
+    "description": "Rapid SMBv3 port scan sweep and Kerberos ticket cracking staging targeting Domain Controller onprem-dc-01.",
+    "raw_payload": {
+      "target_ip": "192.168.1.10",
+      "target_port": 88,
+      "protocol": "Kerberos"
+    }
+  },
+  {
+    "event_id": "EVT-1004",
+    "timestamp": "2026-08-29T12:15:00Z",
+    "source_asset": "cloud-web-01",
+    "event_type": "network_anomaly",
+    "severity": 4.5,
+    "confidence": 0.42,
+    "source": "CLOUDWATCH_WAF",
+    "description": "Unusual rate of HTTP 404/403 requests at perimeter DMZ. Threat confidence is low; adaptive monitoring recommended.",
+    "raw_payload": {
+      "rps": 1420,
+      "unique_ips": 34
+    }
+  }
+]

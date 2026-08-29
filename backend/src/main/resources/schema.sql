@@ -1,0 +1,42 @@
+-- Schema fallback for ABRIX embedded / test execution
+CREATE TABLE IF NOT EXISTS zones (
+    id BIGSERIAL PRIMARY KEY,
+    zone_key VARCHAR(64) UNIQUE NOT NULL,
+    name VARCHAR(128) NOT NULL,
+    zone_type VARCHAR(64) NOT NULL,
+    security_level INTEGER NOT NULL DEFAULT 1,
+    description TEXT,
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS datacenter_nodes (
+    id BIGSERIAL PRIMARY KEY,
+    node_key VARCHAR(64) UNIQUE NOT NULL,
+    name VARCHAR(128) NOT NULL,
+    node_type VARCHAR(64) NOT NULL,
+    zone_key VARCHAR(64),
+    ip_address VARCHAR(45) NOT NULL,
+    status VARCHAR(32) NOT NULL DEFAULT 'ACTIVE',
+    criticality_score DOUBLE PRECISION NOT NULL DEFAULT 0.5,
+    vulnerability_score DOUBLE PRECISION NOT NULL DEFAULT 0.1,
+    is_compromised BOOLEAN NOT NULL DEFAULT FALSE,
+    is_isolated BOOLEAN NOT NULL DEFAULT FALSE,
+    operating_system VARCHAR(64),
+    metadata TEXT,
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS network_edges (
+    id BIGSERIAL PRIMARY KEY,
+    edge_key VARCHAR(128) UNIQUE NOT NULL,
+    source_node_key VARCHAR(64) NOT NULL,
+    target_node_key VARCHAR(64) NOT NULL,
+    protocol VARCHAR(32) NOT NULL DEFAULT 'TCP',
+    port INTEGER NOT NULL DEFAULT 443,
+    bandwidth_cost DOUBLE PRECISION NOT NULL DEFAULT 1.0,
+    trust_level DOUBLE PRECISION NOT NULL DEFAULT 0.5,
+    access_type VARCHAR(64) NOT NULL DEFAULT 'DIRECT',
+    is_severed BOOLEAN NOT NULL DEFAULT FALSE,
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+);
